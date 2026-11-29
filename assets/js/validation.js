@@ -52,6 +52,27 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { once: true });
     }
 
+    // Google Maps-фасад для економії трафіку та прискорення завантаження
+    const mapFacade = document.getElementById('map-facade');
+    if (mapFacade) {
+        const loadMap = () => {
+            const iframe = document.createElement('iframe');
+            iframe.className = 'w-full h-full border-0';
+            iframe.src = mapFacade.dataset.src;
+            iframe.title = 'Карта розташування архітектурного бюро Новий простір у Львові';
+            iframe.loading = 'lazy';
+            mapFacade.replaceChildren(iframe);
+            mapFacade.classList.remove('p-6', 'cursor-pointer');
+        };
+        mapFacade.addEventListener('click', loadMap, { once: true });
+        mapFacade.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                loadMap();
+            }
+        }, { once: true });
+    }
+
     // Асинхронне завантаження відгуків із assets/data/data.json + рендеринг у DOM + Swiper.js
     async function loadAndRenderReviews() {
         const wrapper = document.getElementById('reviews-wrapper');
@@ -183,7 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         } catch {
             if (statusEl) {
-                statusEl.textContent = 'Не вдалося завантажити відгуки клієнтів. Якщо ви відкрили сторінку локально без вебсервера, запустіть проєкт через Live Server або відкрийте опубліковану версію на Vercel.';
+                statusEl.textContent = 'Не вдалося завантажити відгуки клієнтів. Якщо ви відкрили сторінку локально без вебсервера, запустіть проєкт через Live Server або відкрийте опубліковану версію сайту.';
                 statusEl.classList.remove('hidden');
             }
         }
@@ -921,13 +942,13 @@ Email: info@novyprostir.ua
                 <p class="text-xs text-gray-600 dark:text-gray-400 mb-3">Натисніть на будь-яке фото для перегляду галереї у HD-якості:</p>
                 <div class="grid grid-cols-3 gap-3">
                     <a href="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80" data-fancybox="danylenko-gallery" data-caption="Сучасна світла вітальня (Олена Даниленко)" class="h-32 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 group block relative cursor-pointer">
-                        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=400&q=80" alt="Інтер'єр 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=400&q=75&fm=webp" alt="Інтер'єр 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     </a>
                     <a href="https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=1200&q=80" data-fancybox="danylenko-gallery" data-caption="Ергономічна кухня Джапанді (Олена Даниленко)" class="h-32 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 group block relative cursor-pointer">
-                        <img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=400&q=80" alt="Інтер'єр 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=400&q=75&fm=webp" alt="Інтер'єр 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     </a>
                     <a href="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=1200&q=80" data-fancybox="danylenko-gallery" data-caption="Мінімалістична спальня (Олена Даниленко)" class="h-32 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 group block relative cursor-pointer">
-                        <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=400&q=80" alt="Інтер'єр 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=400&q=75&fm=webp" alt="Інтер'єр 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     </a>
                 </div>
             `
