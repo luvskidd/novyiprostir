@@ -52,27 +52,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { once: true });
     }
 
-    // Google Maps-фасад для економії трафіку та прискорення завантаження
-    const mapFacade = document.getElementById('map-facade');
-    if (mapFacade) {
-        const loadMap = () => {
-            const iframe = document.createElement('iframe');
-            iframe.className = 'w-full h-full border-0';
-            iframe.src = mapFacade.dataset.src;
-            iframe.title = 'Карта розташування архітектурного бюро Новий простір у Львові';
-            iframe.loading = 'lazy';
-            mapFacade.replaceChildren(iframe);
-            mapFacade.classList.remove('p-6', 'cursor-pointer');
-        };
-        mapFacade.addEventListener('click', loadMap, { once: true });
-        mapFacade.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                loadMap();
-            }
-        }, { once: true });
-    }
-
     // Асинхронне завантаження відгуків із assets/data/data.json + рендеринг у DOM + Swiper.js
     async function loadAndRenderReviews() {
         const wrapper = document.getElementById('reviews-wrapper');

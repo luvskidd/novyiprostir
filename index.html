@@ -234,9 +234,9 @@
 
             <input type="checkbox" id="menu-toggle" class="peer hidden" aria-hidden="true">
             <label for="menu-toggle" class="xl:hidden cursor-pointer z-[1002] w-12 h-12 flex flex-col justify-center items-center gap-1.5" aria-label="Перемкнути навігацію">
-            <span class="w-6 h-0.5 bg-main-text dark:bg-white transition-all duration-300 peer-checked:rotate-45 peer-checked:translate-y-2"></span>
-            <span class="w-6 h-0.5 bg-main-text dark:bg-white transition-all duration-300 peer-checked:opacity-0"></span>
-            <span class="w-6 h-0.5 bg-main-text dark:bg-white transition-all duration-300 peer-checked:-rotate-45 peer-checked:-translate-y-2"></span>
+                <span class="w-6 h-0.5 bg-main-text dark:bg-white transition-all duration-300 peer-checked:rotate-45 peer-checked:translate-y-2"></span>
+                <span class="w-6 h-0.5 bg-main-text dark:bg-white transition-all duration-300 peer-checked:opacity-0"></span>
+                <span class="w-6 h-0.5 bg-main-text dark:bg-white transition-all duration-300 peer-checked:-rotate-45 peer-checked:-translate-y-2"></span>
             </label>
 
             <nav id="main-nav" class="hidden peer-checked:flex xl:flex absolute xl:relative top-[72px] xl:top-0 right-0 left-0 xl:left-auto w-full xl:w-auto xl:grow bg-white dark:bg-[#1e1e1e] xl:bg-transparent dark:xl:bg-transparent shadow-xl xl:shadow-none p-6 xl:p-0 rounded-xl flex-col xl:flex-row items-start xl:items-center z-[1001] xl:px-6 2xl:px-10 border border-gray-100 dark:border-gray-800 xl:border-none dark:xl:border-none" aria-label="Головна навігація">
@@ -366,7 +366,7 @@
 
                 <!-- Вкладки перемикання об'єктів -->
                 <div data-aos="fade-up" data-aos-delay="100" class="flex flex-wrap items-center justify-between gap-4 mb-5">
-                    <div class="inline-flex flex-wrap gap-1.5 bg-white dark:bg-[#1e1e1e] p-1.5 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm" role="tablist" aria-label="Вибір об'єкта порівняння">
+                    <div class="inline-flex flex-wrap gap-1.5 bg-white dark:bg-[#1e1e1e] p-1.5 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm" role="tablist" aria-label="Вибір об'кта порівняння">
                         <button type="button" role="tab" aria-selected="true" data-ba-tab="0" class="ba-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold cursor-pointer bg-[#B8502B] text-white shadow-sm">
                             Об'єкт 01 • Ревіталізація простору
                         </button>
@@ -864,15 +864,14 @@
                             <i class="fas fa-map-marker-alt text-accent-text dark:text-accent" aria-hidden="true"></i>
                             Локація бюро: м. Львів, вул. Архітекторів, 12
                         </span>
-                        <div id="map-facade" role="button" tabindex="0" aria-label="Завантажити інтерактивну карту розташування бюро" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d2573.08!2d24.028!3d49.839!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!1m1e3!3m2!1suk!2sua" class="relative w-full h-[280px] sm:h-[340px] rounded-xl overflow-hidden shadow-md border border-gray-200 dark:border-white/10 hover:border-accent/60 transition-all duration-300 bg-gray-100 dark:bg-[#1a1a1a] flex flex-col items-center justify-center text-center p-6 cursor-pointer group">
-                            <div class="w-14 h-14 rounded-full bg-[#B8502B]/15 text-accent-text dark:text-accent flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                                <i class="fas fa-map-marked-alt text-2xl" aria-hidden="true"></i>
-                            </div>
-                            <p class="font-heading font-bold text-base text-main-text dark:text-white mb-1">м. Львів, вул. Архітекторів, 12</p>
-                            <p class="text-xs text-gray-600 dark:text-gray-300 mb-4">Натисніть, щоб відкрити інтерактивну мапу Google Maps</p>
-                            <span class="inline-flex items-center gap-2 bg-[#B8502B] group-hover:bg-[#9A3E20] text-white text-xs font-bold px-4 py-2.5 rounded-lg shadow transition-colors">
-                                <i class="fas fa-location-arrow" aria-hidden="true"></i> Показати на карті
-                            </span>
+                        <div class="w-full h-[280px] sm:h-[340px] rounded-xl overflow-hidden shadow-md border border-gray-200 dark:border-white/10 hover:border-accent/60 transition-all duration-300">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d2573.08!2d24.028!3d49.839!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!1m1e3!3m2!1suk!2sua"
+                                title="Карта розташування архітектурного бюро Новий простір у Львові"
+                                class="w-full h-full border-0"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
                         </div>
                     </div>
                 </div>
