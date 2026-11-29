@@ -4,6 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Архітектурне бюро «Новий простір» у Львові: проєктування будинків, дизайн інтер'єру, авторський нагляд і ревіталізація.">
+    <meta name="keywords" content="архітектурне бюро Львів, дизайн інтер'єру Львів, проєктування будинків, ревіталізація, авторський нагляд, Новий простір">
+    <meta name="author" content="Архітектурне бюро «Новий простір»">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://novyiprostir.vercel.app/">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="uk_UA">
+    <meta property="og:site_name" content="Новий простір">
+    <meta property="og:title" content="Новий простір — архітектурне бюро повного циклу у Львові">
+    <meta property="og:description" content="Архітектурне проєктування, дизайн інтер'єру під ключ, ревіталізація та авторський нагляд у Львові. Онлайн-калькулятор кошторису з курсом НБУ.">
+    <meta property="og:url" content="https://novyiprostir.vercel.app/">
+    <meta property="og:image" content="https://novyiprostir.vercel.app/assets/images/hero.jpg">
+    <meta property="og:image:alt" content="Сучасний мінімалістичний інтер'єр архітектурного бюро Новий простір">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Новий простір — архітектурне бюро у Львові">
+    <meta name="twitter:description" content="Проєктування будинків, дизайн інтер'єру та ревіталізація просторів у Львові.">
+    <meta name="twitter:image" content="https://novyiprostir.vercel.app/assets/images/hero.jpg">
+
     <title>Новий простір — архітектурне бюро у Львові</title>
 
     <link rel="preload" as="image" href="assets/images/hero-mobile.webp" media="(max-width: 767px)" fetchpriority="high">
@@ -15,6 +36,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" media="print" onload="this.media='all'">
 
     <style>
         html.dark {
@@ -22,9 +45,48 @@
             color-scheme: dark;
         }
 
-        @keyframes heroZoom {
-            0% { transform: scale(1.06); }
-            100% { transform: scale(1); }
+        @keyframes heroBgReveal {
+            0% {
+                opacity: 0.45;
+                transform: scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes headerReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(-28px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heroUpReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heroBtnReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         #hero {
@@ -47,11 +109,50 @@
             height: 100%;
             object-fit: cover;
             object-position: center;
-            animation: heroZoom 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            will-change: transform, opacity;
+            animation: heroBgReveal 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
 
-        html, body, header, nav, section, article, footer, input, select, textarea, button, .modal-box {
-            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        .anim-header {
+            will-change: transform, opacity;
+            animation: headerReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+        }
+
+        .anim-hero-title {
+            will-change: transform, opacity;
+            animation: heroUpReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.26s both;
+        }
+
+        .anim-hero-subtitle {
+            will-change: transform, opacity;
+            animation: heroUpReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
+        }
+
+        .anim-hero-btn-1 {
+            will-change: transform, opacity;
+            animation: heroBtnReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.56s both;
+        }
+
+        .anim-hero-btn-2 {
+            will-change: transform, opacity;
+            animation: heroBtnReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.68s both;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #hero .hero-bg-img,
+            .anim-header,
+            .anim-hero-title,
+            .anim-hero-subtitle,
+            .anim-hero-btn-1,
+            .anim-hero-btn-2 {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+
+        html, body, nav, section, article, footer, input, select, textarea, .modal-box {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         *:focus, button:focus, a:focus, input:focus, select:focus, textarea:focus {
@@ -60,8 +161,8 @@
         }
 
         input:-webkit-autofill,
-        input:-webkit-autofill:hover, 
-        input:-webkit-autofill:focus, 
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus,
         input:-webkit-autofill:active,
         textarea:-webkit-autofill,
         textarea:-webkit-autofill:hover,
@@ -74,8 +175,8 @@
         }
 
         .dark input:-webkit-autofill,
-        .dark input:-webkit-autofill:hover, 
-        .dark input:-webkit-autofill:focus, 
+        .dark input:-webkit-autofill:hover,
+        .dark input:-webkit-autofill:focus,
         .dark input:-webkit-autofill:active,
         .dark textarea:-webkit-autofill,
         .dark textarea:-webkit-autofill:hover,
@@ -90,6 +191,26 @@
         .fancybox__container {
             z-index: 3000 !important;
         }
+
+        .typed-cursor {
+            color: #F29A78;
+            font-weight: 400;
+        }
+
+        #reviews-pagination .swiper-pagination-bullet {
+            width: 10px;
+            height: 10px;
+            background: #9ca3af;
+            opacity: 0.5;
+            transition: all 0.25s ease;
+        }
+
+        #reviews-pagination .swiper-pagination-bullet-active {
+            width: 26px;
+            border-radius: 9999px;
+            background: #B8502B;
+            opacity: 1;
+        }
     </style>
 
     <script>
@@ -101,7 +222,7 @@
 <body class="bg-main-bg dark:bg-[#121212] text-main-text dark:text-gray-100 font-sans antialiased leading-relaxed overflow-x-hidden">
 
     <!-- Шапка -->
-    <header class="fixed top-[10px] xl:top-[20px] left-0 right-0 z-50 px-4 xl:px-[32px] animate-fade-in-down">
+    <header class="fixed top-[10px] xl:top-[20px] left-0 right-0 z-50 px-4 xl:px-[32px] anim-header">
         <div class="max-w-container mx-auto h-[64px] xl:h-[84px] px-[20px] xl:px-[32px] bg-white dark:bg-[#1e1e1e] border border-gray-100 dark:border-gray-800 rounded-xl shadow-[0_8px_30px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)] flex items-center justify-between relative">
             <a class="flex items-center shrink-0 focus:outline-none" href="#hero" aria-label="Новий простір — на головну">
                 <img src="assets/logos/logo.svg" alt="Логотип Новий простір" width="160" height="72" class="h-[72px] xl:h-[100px] w-auto block dark:hidden object-contain transition-all duration-200 hover:scale-[1.02]">
@@ -115,15 +236,16 @@
                 <span class="w-6 h-0.5 bg-main-text dark:bg-white transition-all duration-300 peer-checked:-rotate-45 peer-checked:-translate-y-2"></span>
             </label>
 
-            <nav id="main-nav" class="hidden peer-checked:flex xl:flex absolute xl:relative top-[72px] xl:top-0 right-0 left-0 xl:left-auto w-full xl:w-auto xl:grow bg-white dark:bg-[#1e1e1e] xl:bg-transparent dark:xl:bg-transparent shadow-xl xl:shadow-none p-6 xl:p-0 rounded-xl flex-col xl:flex-row items-start xl:items-center z-[1001] xl:px-8 2xl:px-12 border border-gray-100 dark:border-gray-800 xl:border-none dark:xl:border-none" aria-label="Головна навігація">
+            <nav id="main-nav" class="hidden peer-checked:flex xl:flex absolute xl:relative top-[72px] xl:top-0 right-0 left-0 xl:left-auto w-full xl:w-auto xl:grow bg-white dark:bg-[#1e1e1e] xl:bg-transparent dark:xl:bg-transparent shadow-xl xl:shadow-none p-6 xl:p-0 rounded-xl flex-col xl:flex-row items-start xl:items-center z-[1001] xl:px-6 2xl:px-10 border border-gray-100 dark:border-gray-800 xl:border-none dark:xl:border-none" aria-label="Головна навігація">
                 <ul class="flex flex-col xl:flex-row justify-between items-start xl:items-center w-full list-none m-0 p-0 gap-1 xl:gap-0">
-                    <li class="w-full xl:w-auto"><a href="#services" class="nav-link py-2.5 xl:py-0 text-main-text dark:text-gray-200 hover:text-accent-text dark:hover:text-accent hover:scale-[1.02] transition-all duration-200 font-bold text-[15.5px] 2xl:text-[16.5px] whitespace-nowrap block xl:inline-block focus:outline-none">Послуги</a></li>
-                    <li class="w-full xl:w-auto"><a href="#before-after" class="nav-link py-2.5 xl:py-0 text-main-text dark:text-gray-200 hover:text-accent-text dark:hover:text-accent hover:scale-[1.02] transition-all duration-200 font-bold text-[15.5px] 2xl:text-[16.5px] whitespace-nowrap block xl:inline-block focus:outline-none">До / Після</a></li>
-                    <li class="w-full xl:w-auto"><a href="#video-tour" class="nav-link py-2.5 xl:py-0 text-main-text dark:text-gray-200 hover:text-accent-text dark:hover:text-accent hover:scale-[1.02] transition-all duration-200 font-bold text-[15.5px] 2xl:text-[16.5px] whitespace-nowrap block xl:inline-block focus:outline-none">Відео-тур</a></li>
-                    <li class="w-full xl:w-auto"><a href="#team" class="nav-link py-2.5 xl:py-0 text-main-text dark:text-gray-200 hover:text-accent-text dark:hover:text-accent hover:scale-[1.02] transition-all duration-200 font-bold text-[15.5px] 2xl:text-[16.5px] whitespace-nowrap block xl:inline-block focus:outline-none">Команда</a></li>
-                    <li class="w-full xl:w-auto"><a href="#partners" class="nav-link py-2.5 xl:py-0 text-main-text dark:text-gray-200 hover:text-accent-text dark:hover:text-accent hover:scale-[1.02] transition-all duration-200 font-bold text-[15.5px] 2xl:text-[16.5px] whitespace-nowrap block xl:inline-block focus:outline-none">Матеріали та партнери</a></li>
-                    <li class="w-full xl:w-auto"><a href="#calculator" class="nav-link py-2.5 xl:py-0 text-main-text dark:text-gray-200 hover:text-accent-text dark:hover:text-accent hover:scale-[1.02] transition-all duration-200 font-bold text-[15.5px] 2xl:text-[16.5px] whitespace-nowrap block xl:inline-block focus:outline-none">Калькулятор</a></li>
-                    <li class="w-full xl:w-auto"><a href="#contacts" class="nav-link py-2.5 xl:py-0 text-main-text dark:text-gray-200 hover:text-accent-text dark:hover:text-accent hover:scale-[1.02] transition-all duration-200 font-bold text-[15.5px] 2xl:text-[16.5px] whitespace-nowrap block xl:inline-block focus:outline-none">Контакти</a></li>
+                    <li class="w-full xl:w-auto"><a href="#services" class="nav-link py-2.5 xl:py-0 text-main-text dark:text-gray-200 hover:text-accent-text dark:hover:text-accent hover:scale-[1.02] transition-all duration-200 font-bold text-[15px] 2xl:text-[16px] whitespace-nowrap block xl:inline-block focus:outline-none">Послуги</a></li>
+                    <li class="w-full xl:w-auto"><a href="#before-after" class="nav-link py-2.5 xl:py-0 text-main-text dark:text-gray-200 hover:text-accent-text dark:hover:text-accent hover:scale-[1.02] transition-all duration-200 font-bold text-[15px] 2xl:text-[16px] whitespace-nowrap block xl:inline-block focus:outline-none">До / Після</a></li>
+                    <li class="w-full xl:w-auto"><a href="#video-tour" class="nav-link py-2.5 xl:py-0 text-main-text dark:text-gray-200 hover:text-accent-text dark:hover:text-accent hover:scale-[1.02] transition-all duration-200 font-bold text-[15px] 2xl:text-[16px] whitespace-nowrap block xl:inline-block focus:outline-none">Відео-тур</a></li>
+                    <li class="w-full xl:w-auto"><a href="#team" class="nav-link py-2.5 xl:py-0 text-main-text dark:text-gray-200 hover:text-accent-text dark:hover:text-accent hover:scale-[1.02] transition-all duration-200 font-bold text-[15px] 2xl:text-[16px] whitespace-nowrap block xl:inline-block focus:outline-none">Команда</a></li>
+                    <li class="w-full xl:w-auto"><a href="#partners" class="nav-link py-2.5 xl:py-0 text-main-text dark:text-gray-200 hover:text-accent-text dark:hover:text-accent hover:scale-[1.02] transition-all duration-200 font-bold text-[15px] 2xl:text-[16px] whitespace-nowrap block xl:inline-block focus:outline-none">Партнери</a></li>
+                    <li class="w-full xl:w-auto"><a href="#reviews" class="nav-link py-2.5 xl:py-0 text-main-text dark:text-gray-200 hover:text-accent-text dark:hover:text-accent hover:scale-[1.02] transition-all duration-200 font-bold text-[15px] 2xl:text-[16px] whitespace-nowrap block xl:inline-block focus:outline-none">Відгуки</a></li>
+                    <li class="w-full xl:w-auto"><a href="#calculator" class="nav-link py-2.5 xl:py-0 text-main-text dark:text-gray-200 hover:text-accent-text dark:hover:text-accent hover:scale-[1.02] transition-all duration-200 font-bold text-[15px] 2xl:text-[16px] whitespace-nowrap block xl:inline-block focus:outline-none">Калькулятор</a></li>
+                    <li class="w-full xl:w-auto"><a href="#contacts" class="nav-link py-2.5 xl:py-0 text-main-text dark:text-gray-200 hover:text-accent-text dark:hover:text-accent hover:scale-[1.02] transition-all duration-200 font-bold text-[15px] 2xl:text-[16px] whitespace-nowrap block xl:inline-block focus:outline-none">Контакти</a></li>
                 </ul>
                 <div class="flex xl:hidden flex-col w-full gap-3 pt-3 border-t border-gray-200 dark:border-gray-700 mt-2">
                     <button class="theme-toggle-btn w-full h-[48px] flex items-center justify-center gap-2 border border-gray-200 dark:border-gray-700 rounded-md bg-gray-100 dark:bg-gray-800 text-main-text dark:text-gray-200 font-semibold text-sm hover:border-accent transition-all duration-200 focus:outline-none" type="button" aria-label="Перемкнути кольорову тему">
@@ -152,15 +274,18 @@
                     <source srcset="assets/images/hero-mobile.webp" media="(max-width: 767px)" type="image/webp">
                     <img src="assets/images/hero.jpg" alt="Сучасний мінімалістичний інтер'єр архітектурного бюро Новий простір" width="1920" height="1080" fetchpriority="high" decoding="sync" class="hero-bg-img w-full h-full object-cover object-center">
                 </picture>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/25 pointer-events-none"></div>
             </div>
 
             <div class="max-w-container mx-auto px-5 md:px-[32px] w-full relative z-10">
-                <div class="max-w-[700px] mb-0 md:mb-5 text-left w-full">
-                    <h1 class="font-hero text-3xl sm:text-4xl md:text-5xl lg:text-[3.8rem] font-bold text-white tracking-tight leading-tight mb-3 md:mb-4 animate-fade-in-up [animation-delay:100ms]" id="hero-title">НОВИЙ ПРОСТІР</h1>
-                    <p class="font-sans text-sm sm:text-base md:text-lg text-white font-medium leading-relaxed mb-5 md:mb-7 animate-fade-in-up [animation-delay:200ms]">Архітектура, що поєднує естетику,<br class="hidden sm:inline">функціональність та ваш стиль життя.</p>
-                    <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-4 items-center w-full animate-fade-in-up [animation-delay:300ms]">
-                        <a class="w-full sm:w-auto bg-[#B8502B] hover:bg-[#9A3E20] hover:scale-[1.02] active:scale-95 text-white font-bold text-xs md:text-sm tracking-wider py-3.5 px-7 rounded-md transition-all duration-200 text-center shadow-md cursor-pointer focus:outline-none" href="#consultation">ОБГОВОРИТИ ПРОЄКТ</a>
-                        <a class="w-full sm:w-auto bg-white/15 backdrop-blur-md border border-white/85 hover:bg-white hover:text-main-text hover:scale-[1.02] active:scale-95 text-white font-bold text-xs md:text-sm tracking-wider py-3.5 px-7 rounded-md transition-all duration-200 text-center shadow-sm cursor-pointer focus:outline-none" href="#calculator">РОЗРАХУВАТИ ВАРТІСТЬ</a>
+                <div class="max-w-[760px] mb-0 md:mb-5 text-left w-full">
+                    <h1 class="font-hero text-3xl sm:text-4xl md:text-5xl lg:text-[3.8rem] font-bold text-white tracking-tight leading-tight mb-3 md:mb-4 anim-hero-title" id="hero-title">НОВИЙ ПРОСТІР</h1>
+                    <p class="font-sans text-sm sm:text-base md:text-lg text-white font-medium leading-relaxed mb-5 md:mb-7 min-h-[3.2rem] sm:min-h-[1.75rem] anim-hero-subtitle">
+                        Архітектура, що поєднує <span id="typed-subtitle" class="text-[#F29A78] font-semibold">естетику, функціональність та ваш стиль життя.</span>
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-4 items-center w-full">
+                        <a class="w-full sm:w-auto bg-[#B8502B] hover:bg-[#9A3E20] hover:-translate-y-1 hover:scale-[1.03] hover:shadow-[0_14px_30px_rgba(184,80,43,0.45)] active:scale-95 text-white font-bold text-xs md:text-sm tracking-wider py-3.5 px-7 rounded-md transition-all duration-300 ease-out text-center shadow-lg cursor-pointer focus:outline-none anim-hero-btn-1" href="#consultation">ОБГОВОРИТИ ПРОЄКТ</a>
+                        <a class="w-full sm:w-auto bg-white/15 backdrop-blur-md border border-white/85 hover:bg-white hover:text-main-text hover:-translate-y-1 hover:scale-[1.03] hover:shadow-[0_14px_30px_rgba(255,255,255,0.28)] active:scale-95 text-white font-bold text-xs md:text-sm tracking-wider py-3.5 px-7 rounded-md transition-all duration-300 ease-out text-center shadow-md cursor-pointer focus:outline-none anim-hero-btn-2" href="#calculator">РОЗРАХУВАТИ ВАРТІСТЬ</a>
                     </div>
                 </div>
             </div>
@@ -169,11 +294,13 @@
         <!-- Послуги -->
         <section class="py-16 md:py-20" id="services">
             <div class="max-w-container mx-auto px-5 md:px-[32px]">
-                <span class="inline-block text-xs font-bold text-accent-text dark:text-accent uppercase tracking-widest mb-2">Послуги</span>
-                <h2 class="font-heading text-2xl md:text-4xl font-bold mb-2 text-main-text dark:text-white">Види робіт, які ми виконуємо</h2>
-                <p class="text-gray-600 dark:text-gray-300 text-sm md:text-base max-w-[680px] mb-10">Від першого ескізу до нагляду на майданчику: кожен напрям можна замовити окремо або як комплексний супровід.</p>
+                <div data-aos="fade-up">
+                    <span class="inline-block text-xs font-bold text-accent-text dark:text-accent uppercase tracking-widest mb-2">Послуги</span>
+                    <h2 class="font-heading text-2xl md:text-4xl font-bold mb-2 text-main-text dark:text-white">Види робіт, які ми виконуємо</h2>
+                    <p class="text-gray-600 dark:text-gray-300 text-sm md:text-base max-w-[680px] mb-10">Від першого ескізу до нагляду на майданчику: кожен напрям можна замовити окремо або як комплексний супровід.</p>
+                </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div data-aos="fade-up" data-aos-delay="100" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <article class="bg-white dark:bg-[#1e1e1e] p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 hover:border-accent hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 ease-out flex flex-col">
                         <div class="w-12 h-12 flex items-center justify-center mb-2">
                             <img src="assets/icons/service-1.svg" alt="" aria-hidden="true" width="36" height="36" loading="lazy" decoding="async" class="w-9 h-9 object-contain block dark:hidden transition-all">
@@ -228,12 +355,14 @@
         <!-- До / Після та галерея -->
         <section class="py-16 md:py-20" id="before-after">
             <div class="max-w-container mx-auto px-5 md:px-[32px]">
-                <span class="inline-block text-xs font-bold text-accent-text dark:text-accent uppercase tracking-widest mb-2">Трансформація та галерея</span>
-                <h2 class="font-heading text-2xl md:text-4xl font-bold mb-2 text-main-text dark:text-white">Подивіться, як оживають занедбані простори</h2>
-                <p class="text-gray-600 dark:text-gray-300 text-sm md:text-base max-w-[680px] mb-6">Оберіть об'єкт та перетягуйте слайдер для порівняння приміщення до і після роботи бюро, або переглядайте реалізовані проєкти у фотогалереї.</p>
+                <div data-aos="fade-up">
+                    <span class="inline-block text-xs font-bold text-accent-text dark:text-accent uppercase tracking-widest mb-2">Трансформація та галерея</span>
+                    <h2 class="font-heading text-2xl md:text-4xl font-bold mb-2 text-main-text dark:text-white">Подивіться, як оживають занедбані простори</h2>
+                    <p class="text-gray-600 dark:text-gray-300 text-sm md:text-base max-w-[680px] mb-6">Оберіть об'єкт та перетягуйте слайдер для порівняння приміщення до і після роботи бюро, або переглядайте реалізовані проєкти у фотогалереї.</p>
+                </div>
 
                 <!-- Вкладки перемикання об'єктів -->
-                <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+                <div data-aos="fade-up" data-aos-delay="100" class="flex flex-wrap items-center justify-between gap-4 mb-5">
                     <div class="inline-flex flex-wrap gap-1.5 bg-white dark:bg-[#1e1e1e] p-1.5 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm" role="tablist" aria-label="Вибір об'єкта порівняння">
                         <button type="button" role="tab" aria-selected="true" data-ba-tab="0" class="ba-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold cursor-pointer bg-[#B8502B] text-white shadow-sm">
                             Об'єкт 01 • Ревіталізація простору
@@ -248,7 +377,7 @@
                 </div>
 
                 <!-- Головний великий слайдер -->
-                <div class="mb-12">
+                <div data-aos="fade-up" data-aos-delay="150" class="mb-12">
                     <div id="before-after-slider" class="relative w-full h-[360px] sm:h-[460px] md:h-[540px] rounded-2xl overflow-hidden select-none border border-gray-200 dark:border-gray-800 shadow-lg group bg-black">
                         <img id="after-img" src="assets/images/after.jpg" alt="Інтер'єр приміщення після ревіталізації" width="1200" height="800" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">
                         <span id="badge-after" class="absolute top-3.5 right-3.5 sm:top-auto sm:bottom-5 sm:right-5 bg-[#B8502B] text-white text-[10px] sm:text-xs font-bold px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-md tracking-wider z-10 pointer-events-none shadow-md transition-opacity duration-200 whitespace-nowrap">ПІСЛЯ РЕВІТАЛІЗАЦІЇ</span>
@@ -266,16 +395,15 @@
                             </div>
                         </div>
 
-                        <!-- Оверлей для плавного перемикання без просвічування шарів -->
                         <div id="ba-switch-overlay" class="absolute inset-0 bg-black opacity-0 pointer-events-none z-25 transition-opacity duration-200"></div>
                     </div>
                 </div>
 
                 <!-- Фотогалерея -->
                 <div class="mb-10">
-                    <h3 class="font-heading text-xl md:text-2xl font-bold mb-6 text-main-text dark:text-white">Галерея реалізованих об'єктів</h3>
+                    <h3 data-aos="fade-up" class="font-heading text-xl md:text-2xl font-bold mb-6 text-main-text dark:text-white">Галерея реалізованих об'єктів</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                        <a href="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80" data-fancybox="projects-gallery" data-caption="Сучасний заміський будинок у передмісті Львова (240 м²)" class="group relative h-[260px] rounded-xl overflow-hidden shadow-sm hover:-translate-y-1.5 hover:shadow-xl border border-transparent hover:border-accent transition-all duration-300 ease-out block">
+                        <a data-aos="fade-up" data-aos-delay="100" href="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80" data-fancybox="projects-gallery" data-caption="Сучасний заміський будинок у передмісті Львова (240 м²)" class="group relative h-[260px] rounded-xl overflow-hidden shadow-sm hover:-translate-y-1.5 hover:shadow-xl border border-transparent hover:border-accent transition-all duration-300 ease-out block">
                             <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Резиденція Гармонія — заміський будинок" width="800" height="533" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
                             <div class="absolute bottom-4 left-4 right-4 text-white">
@@ -285,7 +413,7 @@
                             </div>
                         </a>
 
-                        <a href="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=80" data-fancybox="projects-gallery" data-caption="Мінімалістичний інтер'єр пентхауса в центрі (110 м²)" class="group relative h-[260px] rounded-xl overflow-hidden shadow-sm hover:-translate-y-1.5 hover:shadow-xl border border-transparent hover:border-accent transition-all duration-300 ease-out block">
+                        <a data-aos="fade-up" data-aos-delay="200" href="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=80" data-fancybox="projects-gallery" data-caption="Мінімалістичний інтер'єр пентхауса в центрі (110 м²)" class="group relative h-[260px] rounded-xl overflow-hidden shadow-sm hover:-translate-y-1.5 hover:shadow-xl border border-transparent hover:border-accent transition-all duration-300 ease-out block">
                             <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="Пентхаус Downtown — дизайн інтер'єру" width="800" height="533" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
                             <div class="absolute bottom-4 left-4 right-4 text-white">
@@ -295,7 +423,7 @@
                             </div>
                         </a>
 
-                        <a href="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1600&q=80" data-fancybox="projects-gallery" data-caption="Ревіталізація лофт-простору та коворкінгу" class="group relative h-[260px] rounded-xl overflow-hidden shadow-sm hover:-translate-y-1.5 hover:shadow-xl border border-transparent hover:border-accent transition-all duration-300 ease-out block">
+                        <a data-aos="fade-up" data-aos-delay="300" href="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1600&q=80" data-fancybox="projects-gallery" data-caption="Ревіталізація лофт-простору та коворкінгу" class="group relative h-[260px] rounded-xl overflow-hidden shadow-sm hover:-translate-y-1.5 hover:shadow-xl border border-transparent hover:border-accent transition-all duration-300 ease-out block">
                             <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" alt="Арт-простір Urban Loft" width="800" height="533" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
                             <div class="absolute bottom-4 left-4 right-4 text-white">
@@ -305,7 +433,7 @@
                             </div>
                         </a>
 
-                        <a href="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80" data-fancybox="projects-gallery" data-caption="Сучасна еко-вілла з панорамним склінням (310 м²)" class="group relative h-[260px] rounded-xl overflow-hidden shadow-sm hover:-translate-y-1.5 hover:shadow-xl border border-transparent hover:border-accent transition-all duration-300 ease-out block">
+                        <a data-aos="fade-up" data-aos-delay="100" href="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80" data-fancybox="projects-gallery" data-caption="Сучасна еко-вілла з панорамним склінням (310 м²)" class="group relative h-[260px] rounded-xl overflow-hidden shadow-sm hover:-translate-y-1.5 hover:shadow-xl border border-transparent hover:border-accent transition-all duration-300 ease-out block">
                             <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="Вілла Еко-Сфера" width="800" height="533" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
                             <div class="absolute bottom-4 left-4 right-4 text-white">
@@ -315,7 +443,7 @@
                             </div>
                         </a>
 
-                        <a href="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=80" data-fancybox="projects-gallery" data-caption="Затишні апартаменти в стилі джапанді" class="group relative h-[260px] rounded-xl overflow-hidden shadow-sm hover:-translate-y-1.5 hover:shadow-xl border border-transparent hover:border-accent transition-all duration-300 ease-out block">
+                        <a data-aos="fade-up" data-aos-delay="200" href="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=80" data-fancybox="projects-gallery" data-caption="Затишні апартаменти в стилі джапанді" class="group relative h-[260px] rounded-xl overflow-hidden shadow-sm hover:-translate-y-1.5 hover:shadow-xl border border-transparent hover:border-accent transition-all duration-300 ease-out block">
                             <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80" alt="Апартаменти Nordic Light" width="800" height="533" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
                             <div class="absolute bottom-4 left-4 right-4 text-white">
@@ -325,7 +453,7 @@
                             </div>
                         </a>
 
-                        <a href="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1600&q=80" data-fancybox="projects-gallery" data-caption="Концептуальний ресторан-оранжерея" class="group relative h-[260px] rounded-xl overflow-hidden shadow-sm hover:-translate-y-1.5 hover:shadow-xl border border-transparent hover:border-accent transition-all duration-300 ease-out block">
+                        <a data-aos="fade-up" data-aos-delay="300" href="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1600&q=80" data-fancybox="projects-gallery" data-caption="Концептуальний ресторан-оранжерея" class="group relative h-[260px] rounded-xl overflow-hidden shadow-sm hover:-translate-y-1.5 hover:shadow-xl border border-transparent hover:border-accent transition-all duration-300 ease-out block">
                             <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Ресторан Botanica" width="800" height="533" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
                             <div class="absolute bottom-4 left-4 right-4 text-white">
@@ -337,7 +465,7 @@
                     </div>
                 </div>
 
-                <div class="text-center">
+                <div data-aos="fade-up" class="text-center">
                     <a href="#consultation" class="inline-block w-full sm:w-auto bg-[#B8502B] hover:bg-[#9A3E20] active:scale-95 text-white font-bold text-xs md:text-sm py-4 px-9 rounded-md transition-all duration-200 shadow-md uppercase tracking-wider focus:outline-none">
                         ХОЧУ ПОДІБНИЙ ПРОЄКТ
                     </a>
@@ -348,11 +476,13 @@
         <!-- Відео-тур -->
         <section class="py-16 md:py-20" id="video-tour">
             <div class="max-w-container mx-auto px-5 md:px-[32px]">
-                <span class="inline-block text-xs font-bold text-accent-text dark:text-accent uppercase tracking-widest mb-2">Відео-огляд</span>
-                <h2 class="font-heading text-2xl md:text-4xl font-bold mb-3 text-main-text dark:text-white">Відео-тур реалізованим об'єктом</h2>
-                <p class="text-gray-600 dark:text-gray-300 text-sm md:text-base max-w-[680px] mb-8">Запрошуємо на віртуальний огляд один із наших реалізованих інтер'єрів: оцініть деталі розкладання матеріалів, освітлення та світлові сценарії у динаміці.</p>
-                
-                <div id="yt-facade" data-src="https://www.youtube-nocookie.com/embed/Sry658wx4y4?autoplay=1&rel=0" class="relative w-full aspect-video rounded-xl md:rounded-2xl overflow-hidden shadow-md hover:shadow-lg border-2 border-accent/40 hover:border-accent transition-all duration-200 bg-black cursor-pointer group">
+                <div data-aos="fade-up">
+                    <span class="inline-block text-xs font-bold text-accent-text dark:text-accent uppercase tracking-widest mb-2">Відео-огляд</span>
+                    <h2 class="font-heading text-2xl md:text-4xl font-bold mb-3 text-main-text dark:text-white">Відео-тур реалізованим об'єктом</h2>
+                    <p class="text-gray-600 dark:text-gray-300 text-sm md:text-base max-w-[680px] mb-8">Запрошуємо на віртуальний огляд один із наших реалізованих інтер'єрів: оцініть деталі розкладання матеріалів, освітлення та світлові сценарії у динаміці.</p>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="150" id="yt-facade" data-src="https://www.youtube-nocookie.com/embed/Sry658wx4y4?autoplay=1&rel=0" class="relative w-full aspect-video rounded-xl md:rounded-2xl overflow-hidden shadow-md hover:shadow-lg border-2 border-accent/40 hover:border-accent transition-all duration-200 bg-black cursor-pointer group">
                     <img src="https://i.ytimg.com/vi/Sry658wx4y4/maxresdefault.jpg" alt="Обкладинка відео-туру реалізованим об'єктом бюро Новий простір" width="1280" height="720" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-[1.01] transition-all duration-300">
                     <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
                         <button type="button" aria-label="Відтворити відео-тур" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#B8502B] group-hover:bg-[#9A3E20] text-white flex items-center justify-center shadow-2xl transition-transform duration-200 group-hover:scale-110 cursor-pointer">
@@ -366,11 +496,13 @@
         <!-- Команда -->
         <section class="py-16 md:py-20" id="team">
             <div class="max-w-container mx-auto px-5 md:px-[32px]">
-                <span class="inline-block text-xs font-bold text-accent-text dark:text-accent uppercase tracking-widest mb-2">Команда</span>
-                <h2 class="font-heading text-2xl md:text-4xl font-bold mb-2 text-main-text dark:text-white">Наші фахівці</h2>
-                <p class="text-gray-600 dark:text-gray-300 text-sm md:text-base max-w-[680px] mb-10">З вами працюють сертифіковані експерти з досвідом понад 10 років.</p>
+                <div data-aos="fade-up">
+                    <span class="inline-block text-xs font-bold text-accent-text dark:text-accent uppercase tracking-widest mb-2">Команда</span>
+                    <h2 class="font-heading text-2xl md:text-4xl font-bold mb-2 text-main-text dark:text-white">Наші фахівці</h2>
+                    <p class="text-gray-600 dark:text-gray-300 text-sm md:text-base max-w-[680px] mb-10">З вами працюють сертифіковані експерти з досвідом понад 10 років.</p>
+                </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div data-aos="fade-up" data-aos-delay="100" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <article class="bg-white dark:bg-[#1e1e1e] rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800 hover:border-accent hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 ease-out flex flex-col group">
                         <div class="w-full h-[310px] overflow-hidden bg-gray-100 dark:bg-gray-800">
                             <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80" alt="Олександр Коваль — головний архітектор" width="600" height="400" loading="lazy" decoding="async" class="w-full h-full object-cover object-[center_10%] transition-transform duration-300 group-hover:scale-[1.03]">
@@ -392,7 +524,7 @@
                             <h3 class="font-heading text-xl font-bold mb-0.5 text-main-text dark:text-white">Олена Даниленко</h3>
                             <p class="text-xs md:text-sm text-accent-text dark:text-accent font-medium mb-3">Провідна дизайнерка інтер'єру</p>
                             <span class="inline-block self-start text-xs text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-gray-800 px-3 py-1 rounded-full mb-3">35+ проєктів</span>
-                            <p class="text-xs md:text-sm text-gray-600 dark:text-gray-300 mb-4">Створює ергономічні та естетичні інтер'єри в стилях мінімалізм, джапанді та сучасному модерні.</p>
+                            <p class="text-xs md:text-sm text-gray-600 dark:text-gray-300 mb-4">Створює ергономічні та естетичні інтер'єри в стилях мінімалізм, джапанді, лофт, скандинавський та сучасний модерн.</p>
                             <button type="button" data-modal-trigger="team-danylenko" class="mt-auto w-full bg-[#B8502B] hover:bg-[#9A3E20] active:scale-95 text-white font-bold text-xs py-3.5 rounded-md transition-all duration-200 text-center shadow-sm cursor-pointer focus:outline-none">Галерея інтер'єрів</button>
                         </div>
                     </article>
@@ -416,11 +548,13 @@
         <!-- Партнери -->
         <section class="py-16 md:py-20" id="partners">
             <div class="max-w-container mx-auto px-5 md:px-[32px]">
-                <span class="inline-block text-xs font-bold text-accent-text dark:text-accent uppercase tracking-widest mb-2">Матеріали та партнери</span>
-                <h2 class="font-heading text-2xl md:text-4xl font-bold mb-2 text-main-text dark:text-white">Сертифіковані матеріали та світові бренди</h2>
-                <p class="text-gray-600 dark:text-gray-300 text-sm md:text-base max-w-[680px] mb-10">Для кожного етапу будівництва та оздоблення ми підбираємо перевірені матеріали від профільних європейських виробників.</p>
+                <div data-aos="fade-up">
+                    <span class="inline-block text-xs font-bold text-accent-text dark:text-accent uppercase tracking-widest mb-2">Матеріали та партнери</span>
+                    <h2 class="font-heading text-2xl md:text-4xl font-bold mb-2 text-main-text dark:text-white">Сертифіковані матеріали та світові бренди</h2>
+                    <p class="text-gray-600 dark:text-gray-300 text-sm md:text-base max-w-[680px] mb-10">Для кожного етапу будівництва та оздоблення ми підбираємо перевірені матеріали від профільних європейських виробників.</p>
+                </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-12">
+                <div data-aos="fade-up" data-aos-delay="100" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-12">
                     <div class="bg-white dark:bg-[#1e1e1e] border border-gray-200 dark:border-gray-800 rounded-xl p-4 flex flex-col justify-between hover:border-accent hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 ease-out group">
                         <span class="inline-block self-start text-[11px] font-bold text-accent-text dark:text-accent bg-accent/10 px-2.5 py-1 rounded-md mb-3">Гіпсокартон & Штукатурка</span>
                         <a href="https://www.knauf.ua/" target="_blank" rel="noopener noreferrer" aria-label="Офіційний сайт Knauf" class="h-16 flex items-center justify-center my-1 overflow-hidden">
@@ -506,7 +640,7 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+                <div data-aos="fade-up" data-aos-delay="150" class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
                     <div class="flex items-start gap-3">
                         <i class="fas fa-check-circle text-accent-text dark:text-accent text-xl mt-0.5" aria-hidden="true"></i>
                         <div>
@@ -532,22 +666,49 @@
             </div>
         </section>
 
+        <!-- Відгуки клієнтів (JSON + Fetch + Swiper.js) -->
+        <section class="py-16 md:py-20" id="reviews">
+            <div class="max-w-container mx-auto px-5 md:px-[32px]">
+                <div data-aos="fade-up" class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="inline-block text-xs font-bold text-accent-text dark:text-accent uppercase tracking-widest mb-2">Довіра замовників</span>
+                        <h2 class="font-heading text-2xl md:text-4xl font-bold mb-2 text-main-text dark:text-white">Відгуки наших клієнтів</h2>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm md:text-base max-w-[640px]">Реальні історії співпраці та враження власників приватних будинків, квартир і комерційних об'єктів у Львові.</p>
+                    </div>
+                    <div class="flex items-center gap-2.5 self-start sm:self-auto">
+                        <button id="reviews-prev" type="button" aria-label="Попередній відгук" class="w-11 h-11 rounded-xl bg-white dark:bg-[#1e1e1e] border border-gray-200 dark:border-gray-800 hover:border-accent text-main-text dark:text-white hover:text-accent transition-all duration-200 flex items-center justify-center shadow-sm cursor-pointer focus:outline-none">
+                            <i class="fas fa-arrow-left text-sm" aria-hidden="true"></i>
+                        </button>
+                        <button id="reviews-next" type="button" aria-label="Наступний відгук" class="w-11 h-11 rounded-xl bg-white dark:bg-[#1e1e1e] border border-gray-200 dark:border-gray-800 hover:border-accent text-main-text dark:text-white hover:text-accent transition-all duration-200 flex items-center justify-center shadow-sm cursor-pointer focus:outline-none">
+                            <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="reviews-status" class="hidden p-5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-sm text-main-text dark:text-gray-200 mb-6" role="status"></div>
+
+                <div data-aos="fade-up" data-aos-delay="120" id="reviews-swiper" class="swiper pb-12">
+                    <div id="reviews-wrapper" class="swiper-wrapper"></div>
+                    <div id="reviews-pagination" class="swiper-pagination !bottom-0"></div>
+                </div>
+            </div>
+        </section>
+
         <!-- Калькулятор -->
         <section class="py-16 md:py-20" id="calculator">
             <div class="max-w-container mx-auto px-5 md:px-[32px] grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-                
-                <div class="lg:col-span-5">
+                <div data-aos="fade-up" class="lg:col-span-5">
                     <span class="inline-block text-xs font-bold text-accent-text dark:text-accent uppercase tracking-widest mb-2">Інтерактивний кошторис</span>
                     <h2 class="font-heading text-2xl md:text-4xl font-bold mb-3 text-main-text dark:text-white">Розрахунок вартості проєкту</h2>
                     <p class="text-gray-600 dark:text-gray-300 text-sm md:text-base mb-6 leading-relaxed">Налаштуйте параметри приміщення, оберіть тариф та додаткові опції для отримання миттєвої деталізованої оцінки.</p>
-                    
+
                     <aside class="bg-white dark:bg-[#1e1e1e] p-5 rounded-2xl shadow-sm border border-accent/30 hover:border-accent transition-all duration-300">
                         <span class="text-xs font-bold uppercase text-accent-text dark:text-accent tracking-wider mb-2 flex items-center gap-2">
                             <i class="fas fa-chart-line text-sm" aria-hidden="true"></i>
-                            Курс NBU Live API
+                            Актуальний курс НБУ
                         </span>
                         <p class="text-xs text-gray-600 dark:text-gray-300 mb-4">Автоматичний розрахунок за офіційним курсом НБУ для імпортних матеріалів:</p>
-                        
+
                         <div class="w-full p-4 rounded-xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-[#161616] flex items-center justify-between">
                             <div class="flex flex-col gap-1">
                                 <span class="text-[11px] font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Курс валют НБУ</span>
@@ -561,9 +722,8 @@
                     </aside>
                 </div>
 
-                <div class="lg:col-span-7 bg-white dark:bg-[#1e1e1e] p-6 sm:p-8 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-800">
+                <div data-aos="fade-up" data-aos-delay="150" class="lg:col-span-7 bg-white dark:bg-[#1e1e1e] p-6 sm:p-8 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-800">
                     <form id="calc-widget-form" class="space-y-6" onsubmit="return false;" novalidate>
-                        
                         <div class="space-y-3">
                             <div class="flex justify-between items-center">
                                 <label for="calc-area" class="text-sm font-bold text-main-text dark:text-gray-200">
@@ -683,7 +843,6 @@
                                 </div>
                             </div>
                         </div>
-
                     </form>
                 </div>
             </div>
@@ -692,11 +851,11 @@
         <!-- Консультація та карта -->
         <section class="py-16 md:py-20" id="consultation">
             <div class="max-w-container mx-auto px-5 md:px-[32px] grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-                <div>
+                <div data-aos="fade-up">
                     <span class="inline-block text-xs font-bold text-accent-text dark:text-accent uppercase tracking-widest mb-2">Наступний крок</span>
                     <h2 class="font-heading text-2xl md:text-4xl font-bold mb-3 text-main-text dark:text-white">Безкоштовна консультація архітектора</h2>
                     <p class="text-gray-600 dark:text-gray-300 text-sm md:text-base mb-6 leading-relaxed">Залиште контакти — архітектор зателефонує у зручний для вас час або завітайте до нашого бюро у Львові.</p>
-                    
+
                     <div class="mt-6">
                         <span class="text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-3 flex items-center gap-2">
                             <i class="fas fa-map-marker-alt text-accent-text dark:text-accent" aria-hidden="true"></i>
@@ -708,7 +867,7 @@
                     </div>
                 </div>
 
-                <div class="bg-white dark:bg-dark-card p-6 sm:p-8 rounded-2xl border-2 border-accent/80 hover:border-accent transition-all duration-300 shadow-xl relative overflow-hidden group">
+                <div data-aos="fade-up" data-aos-delay="150" class="bg-white dark:bg-dark-card p-6 sm:p-8 rounded-2xl border-2 border-accent/80 hover:border-accent transition-all duration-300 shadow-xl relative overflow-hidden group">
                     <div class="mb-6 pb-4 border-b border-gray-100 dark:border-white/10">
                         <h3 class="font-heading text-lg font-bold text-main-text dark:text-white tracking-wide">Форма зворотного зв'язку</h3>
                         <p class="text-xs text-gray-600 dark:text-gray-300">Заповніть обов'язкові поля з позначкою *</p>
@@ -773,20 +932,20 @@
     </main>
 
     <!-- Підвал -->
-    <footer class="bg-dark-bg text-white pt-12 md:pt-16" id="contacts">
+    <footer data-aos="fade-up" class="bg-dark-bg text-white pt-12 md:pt-16" id="contacts">
         <div class="max-w-container mx-auto px-5 md:px-[32px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-12">
             <div>
                 <span class="font-heading text-lg font-bold text-white block mb-2">НОВИЙ ПРОСТІР</span>
                 <p class="text-xs md:text-sm text-light-muted mb-4">Архітектурне бюро повного циклу: від ескізу до реалізації.</p>
                 <div class="flex items-center gap-3">
-                    <a href="https://www.instagram.com/novyprostir.arch/" target="_blank" rel="noopener noreferrer" aria-label="Instagram архітектурного бюро Новий простір" class="w-12 h-12 rounded-full bg-white/10 hover:bg-[#B8502B] hover:scale-110 transition-all flex items-center justify-center text-sm text-white focus:outline-none">
+                    <a href="https://www.instagram.com/lxvskidd/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-12 h-12 rounded-full bg-white/10 hover:bg-[#B8502B] hover:scale-110 transition-all flex items-center justify-center text-sm text-white focus:outline-none">
                         <i class="fab fa-instagram" aria-hidden="true"></i>
                     </a>
-                    <a href="https://t.me/novyprostir_lviv" target="_blank" rel="noopener noreferrer" aria-label="Telegram архітектурного бюро Новий простір" class="w-12 h-12 rounded-full bg-white/10 hover:bg-[#B8502B] hover:scale-110 transition-all flex items-center justify-center text-sm text-white focus:outline-none">
+                    <a href="https://t.me/quxido" target="_blank" rel="noopener noreferrer" aria-label="Telegram @quxido" class="w-12 h-12 rounded-full bg-white/10 hover:bg-[#B8502B] hover:scale-110 transition-all flex items-center justify-center text-sm text-white focus:outline-none">
                         <i class="fab fa-telegram-plane" aria-hidden="true"></i>
                     </a>
-                    <a href="https://www.behance.net/novyprostir" target="_blank" rel="noopener noreferrer" aria-label="Behance портфоліо Новий простір" class="w-12 h-12 rounded-full bg-white/10 hover:bg-[#B8502B] hover:scale-110 transition-all flex items-center justify-center text-sm text-white focus:outline-none">
-                        <i class="fab fa-behance" aria-hidden="true"></i>
+                    <a href="https://github.com/luvskidd" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-12 h-12 rounded-full bg-white/10 hover:bg-[#B8502B] hover:scale-110 transition-all flex items-center justify-center text-sm text-white focus:outline-none">
+                        <i class="fab fa-github" aria-hidden="true"></i>
                     </a>
                 </div>
             </div>
@@ -798,6 +957,7 @@
                     <li><a href="#video-tour" class="inline-block py-1.5 text-light-muted hover:text-white transition-colors focus:outline-none">Відео-тур</a></li>
                     <li><a href="#team" class="inline-block py-1.5 text-light-muted hover:text-white transition-colors focus:outline-none">Команда</a></li>
                     <li><a href="#partners" class="inline-block py-1.5 text-light-muted hover:text-white transition-colors focus:outline-none">Матеріали та партнери</a></li>
+                    <li><a href="#reviews" class="inline-block py-1.5 text-light-muted hover:text-white transition-colors focus:outline-none">Відгуки</a></li>
                     <li><a href="#calculator" class="inline-block py-1.5 text-[#E8835E] hover:text-white transition-colors font-semibold focus:outline-none">Калькулятор</a></li>
                     <li><a href="#contacts" class="inline-block py-1.5 text-light-muted hover:text-white transition-colors focus:outline-none">Контакти</a></li>
                 </ul>
@@ -816,7 +976,7 @@
                 <address class="not-italic text-xs md:text-sm text-light-muted leading-relaxed">
                     м. Львів, вул. Архітекторів, 12<br>
                     <a href="tel:+380673428915" class="inline-block py-1 hover:text-white transition-colors">+38 (067) 342-89-15</a><br>
-                    <a href="mailto:zelinskydenus@gmail.com" class="inline-block py-1 hover:text-white transition-colors">zelinskydenus@gmail.com</a>
+                    <a href="mailto:info@novyprostir.ua" class="inline-block py-1 hover:text-white transition-colors">info@novyprostir.ua</a>
                 </address>
             </div>
         </div>
@@ -839,7 +999,7 @@
             </div>
             <h3 id="success-modal-title" class="font-heading text-xl font-bold text-center mb-2 text-main-text dark:text-white">Форму успішно надіслано!</h3>
             <p class="text-xs text-gray-600 dark:text-gray-300 text-center mb-6">Дякуємо! Ваші дані пройшли валідацію та зареєстровані в системі.</p>
-            
+
             <div class="bg-gray-50 dark:bg-black/50 border border-gray-200 dark:border-white/10 rounded-xl p-4 text-xs space-y-2.5 mb-6">
                 <div class="flex justify-between border-b border-gray-200 dark:border-white/10 pb-2"><span class="text-gray-600 dark:text-gray-300">Користувач:</span><span id="summary-name" class="font-semibold text-main-text dark:text-white"></span></div>
                 <div class="flex justify-between border-b border-gray-200 dark:border-white/10 pb-2"><span class="text-gray-600 dark:text-gray-300">Email:</span><span id="summary-email" class="font-semibold text-main-text dark:text-white"></span></div>
@@ -863,42 +1023,10 @@
         </div>
     </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const yt = document.getElementById('yt-facade');
-            if (yt) {
-                yt.addEventListener('click', () => {
-                    yt.innerHTML = `<iframe class="w-full h-full border-0" src="${yt.dataset.src}" title="Відео-тур реалізованим об'єктом бюро Новий простір" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-                }, { once: true });
-            }
-
-            const revealItems = document.querySelectorAll('section article, #before-after-slider, #yt-facade, #calculator form, #feedback-form');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach((entry, idx) => {
-                    if (entry.isIntersecting) {
-                        const delay = (idx % 3) * 80;
-                        entry.target.style.transition = `opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms`;
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-
-                        setTimeout(() => {
-                            entry.target.style.transition = '';
-                            entry.target.style.transform = '';
-                        }, 600 + delay);
-
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.1 });
-
-            revealItems.forEach(el => {
-                el.style.opacity = '0';
-                el.style.transform = 'translateY(24px)';
-                observer.observe(el);
-            });
-        });
-    </script>
     <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
     <script src="assets/js/validation.js" defer></script>
 </body>
 </html>

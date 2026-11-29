@@ -1,6 +1,196 @@
 document.addEventListener('DOMContentLoaded', () => {
     const TARGET_EMAIL = 'zelinskydenus@gmail.com';
 
+    // Розблокування hover-трансформацій кнопок Hero після завершення вхідної анімації
+    document.querySelectorAll('.anim-hero-btn-1, .anim-hero-btn-2').forEach(btn => {
+        btn.addEventListener('animationend', () => {
+            btn.classList.remove('anim-hero-btn-1', 'anim-hero-btn-2');
+        }, { once: true });
+    });
+
+    // Ініціалізація AOS.js (анімації появи блоків)
+    if (typeof AOS !== 'undefined') {
+        AOS.init({
+            duration: 650,
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 60
+        });
+    }
+
+    // Ініціалізація Typed.js у головному екрані (Hero)
+    const typedTarget = document.getElementById('typed-subtitle');
+    if (typedTarget && typeof Typed !== 'undefined') {
+        typedTarget.textContent = '';
+        new Typed('#typed-subtitle', {
+            strings: [
+                'естетику, функціональність та ваш стиль життя.',
+                'мінімалізм, джапанді, лофт та скандинавський стиль.',
+                'сучасну класику, хай-тек та контемпорарі.',
+                'арт-деко, еко-стиль та ревіталізацію просторів.'
+            ],
+            typeSpeed: 40,
+            backSpeed: 22,
+            backDelay: 2000,
+            startDelay: 850,
+            loop: true,
+            smartBackspace: true
+        });
+    }
+
+    // YouTube-фасад для оптимізації продуктивності (Lighthouse)
+    const ytFacade = document.getElementById('yt-facade');
+    if (ytFacade) {
+        ytFacade.addEventListener('click', () => {
+            const iframe = document.createElement('iframe');
+            iframe.className = 'w-full h-full border-0';
+            iframe.src = ytFacade.dataset.src;
+            iframe.title = 'Відео-тур реалізованим об\'єктом бюро Новий простір';
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+            iframe.allowFullscreen = true;
+            ytFacade.replaceChildren(iframe);
+        }, { once: true });
+    }
+
+    // Асинхронне завантаження відгуків із assets/data/data.json + рендеринг у DOM + Swiper.js
+    async function loadAndRenderReviews() {
+        const wrapper = document.getElementById('reviews-wrapper');
+        const statusEl = document.getElementById('reviews-status');
+        if (!wrapper) return;
+
+        try {
+            const response = await fetch('assets/data/data.json');
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+
+            const reviews = await response.json();
+            if (!Array.isArray(reviews) || reviews.length === 0) {
+                throw new Error('Порожній список відгуків');
+            }
+
+            const fragment = document.createDocumentFragment();
+
+            reviews.forEach(review => {
+                const slide = document.createElement('div');
+                slide.className = 'swiper-slide h-auto';
+
+                const card = document.createElement('article');
+                card.className = 'h-full bg-white dark:bg-[#1e1e1e] p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 hover:border-accent transition-all duration-300 flex flex-col justify-between';
+
+                const topBlock = document.createElement('div');
+
+                const headerRow = document.createElement('div');
+                headerRow.className = 'flex items-center justify-between gap-2 mb-4';
+
+                const badge = document.createElement('span');
+                badge.className = 'inline-block text-[11px] font-bold text-accent-text dark:text-accent bg-accent/10 px-2.5 py-1 rounded-md';
+                badge.textContent = `${review.projectType} • ${review.area}`;
+
+                const starsWrap = document.createElement('div');
+                starsWrap.className = 'flex items-center gap-0.5 text-amber-400 text-xs';
+                starsWrap.setAttribute('aria-label', `Оцінка ${review.rating} з 5`);
+                const safeRating = Math.min(5, Math.max(1, Number(review.rating) || 5));
+                for (let i = 0; i < safeRating; i++) {
+                    const star = document.createElement('i');
+                    star.className = 'fas fa-star';
+                    star.setAttribute('aria-hidden', 'true');
+                    starsWrap.appendChild(star);
+                }
+
+                headerRow.append(badge, starsWrap);
+
+                const quoteText = document.createElement('p');
+                quoteText.className = 'text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed mb-6';
+                quoteText.textContent = `«${review.text}»`;
+
+                topBlock.append(headerRow, quoteText);
+
+                const footerRow = document.createElement('div');
+                footerRow.className = 'pt-4 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between gap-3';
+
+                const authorBox = document.createElement('div');
+                authorBox.className = 'flex items-center gap-3';
+
+                const avatar = document.createElement('div');
+                avatar.className = 'w-10 h-10 rounded-full bg-[#B8502B]/15 text-accent-text dark:text-accent font-heading font-bold text-sm flex items-center justify-center shrink-0';
+                const initials = String(review.author || 'К')
+                    .split(' ')
+                    .map(part => part[0])
+                    .slice(0, 2)
+                    .join('')
+                    .toUpperCase();
+                avatar.textContent = initials;
+
+                const meta = document.createElement('div');
+                const authorName = document.createElement('strong');
+                authorName.className = 'block text-sm font-bold text-main-text dark:text-white';
+                authorName.textContent = review.author;
+
+                const authorRole = document.createElement('span');
+                authorRole.className = 'block text-[11px] text-gray-600 dark:text-gray-400';
+                authorRole.textContent = review.role;
+
+                meta.append(authorName, authorRole);
+                authorBox.append(avatar, meta);
+
+                const dateEl = document.createElement('span');
+                dateEl.className = 'text-[11px] font-medium text-gray-500 dark:text-gray-400 shrink-0';
+                dateEl.textContent = review.date;
+
+                footerRow.append(authorBox, dateEl);
+                card.append(topBlock, footerRow);
+                slide.appendChild(card);
+                fragment.appendChild(slide);
+            });
+
+            wrapper.replaceChildren(fragment);
+
+            if (typeof Swiper !== 'undefined') {
+                new Swiper('#reviews-swiper', {
+                    slidesPerView: 1,
+                    spaceBetween: 20,
+                    loop: reviews.length > 3,
+                    grabCursor: true,
+                    autoplay: {
+                        delay: 5000,
+                        disableOnInteraction: false,
+                        pauseOnMouseEnter: true
+                    },
+                    pagination: {
+                        el: '#reviews-pagination',
+                        clickable: true
+                    },
+                    navigation: {
+                        nextEl: '#reviews-next',
+                        prevEl: '#reviews-prev'
+                    },
+                    breakpoints: {
+                        640: {
+                            slidesPerView: 2,
+                            spaceBetween: 24
+                        },
+                        1024: {
+                            slidesPerView: 3,
+                            spaceBetween: 24
+                        }
+                    }
+                });
+            }
+
+            if (typeof AOS !== 'undefined') {
+                AOS.refresh();
+            }
+        } catch {
+            if (statusEl) {
+                statusEl.textContent = 'Не вдалося завантажити відгуки клієнтів. Якщо ви відкрили сторінку локально без вебсервера, запустіть проєкт через Live Server або відкрийте опубліковану версію на Vercel.';
+                statusEl.classList.remove('hidden');
+            }
+        }
+    }
+
+    loadAndRenderReviews();
+
     // Чистий URL без #hash при кліку на якірні посилання
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', (e) => {
@@ -22,7 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
         history.replaceState(null, '', window.location.pathname + window.location.search);
     }
 
-    // Тема
+    // Тема (Dark / Light Mode + localStorage)
     const themeToggleBtns = document.querySelectorAll('.theme-toggle-btn');
     const htmlEl = document.documentElement;
 
@@ -70,7 +260,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Курс НБУ
+    // Курс НБУ (Live API)
     let currentUsdRate = 41.50;
     let isCalculated = false;
 
@@ -95,7 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
         } catch {
-            // Залишаємо резервний курс
+            // Залишаємо резервний курс 41.50 ₴
         }
     }
     fetchNbuRate();
@@ -387,7 +577,7 @@ $${data.totalUsd.toLocaleString('uk-UA')} USD  (~ ${data.totalUah.toLocaleString
 
 Контакти бюро «Новий простір»:
 Телефон: +38 (067) 342-89-15
-Email: ${TARGET_EMAIL}
+Email: info@novyprostir.ua
 Адреса: м. Львів, вул. Архітекторів, 12
 `;
 
@@ -400,7 +590,7 @@ Email: ${TARGET_EMAIL}
         });
     }
 
-    // Форма зворотного зв'язку
+    // Форма зворотного зв'язку з RegEx-валідацією
     const form = document.getElementById('feedback-form');
     const nameInput = document.getElementById('name');
     const emailInput = document.getElementById('email');
@@ -726,7 +916,7 @@ Email: ${TARGET_EMAIL}
         "team-danylenko": {
             badge: "Портфоліо дизайнерки",
             title: "Олена Даниленко — Галерея інтер'єрів",
-            subtitle: "Стилі: Мінімалізм, Джапанді, Сучасний модерн",
+            subtitle: "Стилі: Мінімалізм, Джапанді, Лофт, Скандинавський та Сучасний модерн",
             content: `
                 <p class="text-xs text-gray-600 dark:text-gray-400 mb-3">Натисніть на будь-яке фото для перегляду галереї у HD-якості:</p>
                 <div class="grid grid-cols-3 gap-3">
